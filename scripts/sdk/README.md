@@ -20,6 +20,17 @@ python scripts/sdk/discover_flows.py
 
 Optional: use `--profile` to select an existing AWS profile. No credentials belong in source control. The default region, instance alias and flow name match the Neptune lab.
 
-The script lists instances and contact flows, describes the published flow, saves a private backup outside GitHub, and reports the Agentic CX speech engine. Required AWS read permissions: connect:ListInstances, connect:ListContactFlows and connect:DescribeContactFlow. No create/update/publish operations are performed. Live execution and Nova 2 Sonic model confirmation are separate checkpoints.
+The script lists instances and contact flows, describes the published flow, saves a private backup outside GitHub, and reports the Agentic CX speech engine. Required AWS read permissions: connect:ListInstances, connect:ListContactFlows and connect:DescribeContactFlow. The discovery script performs no create/update/publish operations. Live execution and Nova 2 Sonic model confirmation are separate checkpoints.
 
 Do not commit actual flow backups or private cloud identifiers. Keep the public sanitized export in connect/flows separate.
+
+## B02 script inventory
+
+| Script | Purpose | AWS mutation |
+| --- | --- | --- |
+| discover_flows.py | Discover resources, back up published flow privately, inspect speech engine | None |
+| create_sonic_test_flow.py | Create isolated unpublished copy; verify published baseline unchanged | Create draft only |
+| compare_sonic_flow.py | Compare published and saved action configurations | None |
+| validate_sonic_flow.py | Validate Joanna/en-US, normalize generated language action identifier, check graph reachability and isolate the intended speech-engine change | None |
+
+Owner terminal evidence confirms discovery, draft creation, comparison and the saved AMAZON_SPEECH_TO_SPEECH value. Joanna and en-US were confirmed with an inline Boto3 inspection. The new reusable preflight script extends that inspection; execution is still required. Model identity and live audio behavior are not verified. No raw exports, credentials or recordings are included.
