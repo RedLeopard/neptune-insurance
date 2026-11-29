@@ -1,5 +1,14 @@
 # Neptune Insurance | Build journal
 
+## 2026-11-29 (America/Chicago) — B02 native speech-to-speech functional lab complete
+
+**Core 14/14; bonus functional milestones B01 and B02 complete. B03 next.**
+
+- Boto3 discovery, private backup, isolated draft creation, configuration comparison, normalized runtime graph validation and guarded publication passed. All 28 actions reachable; Joanna/en-US and existing routing preserved; original flow content unchanged.
+- Published test engine AMAZON_SPEECH_TO_SPEECH verified. Owner reported live conversation, claim lookup, interruption and human escalation passed using a temporary association of the existing voice number, and confirmed its restoration to the original flow.
+- Outbound API call helper returned AccessDeniedException even after a temporary regional managed policy was attached. No successful outbound API call claimed. Temporary IAM review carries to B03. Exact Nova 2 Sonic model identity unverified.
+- Six reusable Python SDK scripts retained; five successfully executed. [B02 evidence](docs/B02.md) · [SDK inventory](scripts/sdk/README.md). Portfolio source updated; deployment separate.
+
 ## 2026-11-29 (America/Chicago) — B01 recording implementation and tests complete
 
 **Core bootcamp remains 14/14. Bonus B01 implementation and functional tests accepted; B02 next.**
