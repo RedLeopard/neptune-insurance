@@ -32,5 +32,7 @@ Do not commit actual flow backups or private cloud identifiers. Keep the public 
 | create_sonic_test_flow.py | Create isolated unpublished copy; verify published baseline unchanged | Create draft only |
 | compare_sonic_flow.py | Compare published and saved action configurations | None |
 | validate_sonic_flow.py | Validate Joanna/en-US, normalize generated language action identifier, check graph reachability and isolate the intended speech-engine change | None |
+| publish_sonic_test_flow.py | Preflight, private backups, guarded publication and read-back | Publish test flow only with --apply |
+| test_sonic_voice.py | Initiate one consented outbound API test call to the published test flow | One billable call after confirmation |
 
-Owner terminal evidence confirms discovery, draft creation, comparison and the saved AMAZON_SPEECH_TO_SPEECH value. Joanna and en-US were confirmed with an inline Boto3 inspection. The new reusable preflight script extends that inspection; execution is still required. Model identity and live audio behavior are not verified. No raw exports, credentials or recordings are included.
+Owner terminal evidence confirms discovery, draft creation, comparison and the saved AMAZON_SPEECH_TO_SPEECH value. Joanna and en-US were confirmed with an inline Boto3 inspection. Owner terminal evidence confirms the reusable preflight passed (28 reachable actions), and the isolated test flow was published and verified with the original flow unchanged. The outbound test script has not yet been executed. Model identity and live audio behavior are not verified. No raw exports, credentials or recordings are included.
