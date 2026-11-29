@@ -36,3 +36,7 @@ Do not commit actual flow backups or private cloud identifiers. Keep the public 
 | test_sonic_voice.py | Initiate one consented outbound API test call to the published test flow | One billable call after confirmation |
 
 Owner terminal evidence confirms discovery, draft creation, comparison and the saved AMAZON_SPEECH_TO_SPEECH value. Joanna and en-US were confirmed with an inline Boto3 inspection. Owner terminal evidence confirms the reusable preflight passed (28 reachable actions), and the isolated test flow was published and verified with the original flow unchanged. The outbound test script was executed twice and denied with AccessDeniedException. The owner reported all four live tests passed using the existing voice number temporarily associated with the isolated test flow, and confirmed restoration of the original association. Five scripts passed; exact model identity remains unverified. See [B02 closeout](../../docs/B02.md). No raw exports, credentials or recordings are included.
+
+## Production promotion (new; execution not yet verified)
+
+`python scripts/sdk/promote_sonic_to_live.py` previews promotion without writes. Add `--apply` to publish only the tested speech-engine change to the existing live flow, with private backups, draft conflict checks and read-back. Use `--rollback --apply` to return to the original engine if the runtime baseline still matches. Avoid concurrent edits and conduct a live smoke test after each change. No number association changes. Exact model identity remains unverified.
