@@ -50,12 +50,6 @@ def main():
                 return None
             raise
 
-    def comparable(graph):
-        graph = deepcopy(graph)
-        for key in ("status", "hash"):
-            graph.get("Metadata", {}).pop(key, None)
-        return graph
-
     before, tested = describe(live["Id"]), describe(test["Id"])
     if any(f["Status"] != "PUBLISHED" or f["Name"] != n
            for f, n in ((before, LIVE), (tested, TEST))):
@@ -75,10 +69,25 @@ def main():
         print("Already configured; no write required.")
         return
     draft = saved()
-    if draft is not None and comparable(draft) != comparable(baseline):
-        raise ValueError("Unpublished live edits exist; review in console before promotion")
+    if draft is not None:
+        # Saved editor metadata and generated language IDs can differ from live.
+        # Preserve the saved editor state, but never publish unrelated runtime edits.
+        ds, da, de = normalize(draft)
+        extras = lambda g: {k: v for k, v in g.items()
+                            if k not in ("Metadata", "Actions", "StartAction")}
+        if (ds, da, de) != (start, actions, engine) or extras(draft) != extras(baseline):
+            print("Draft engine:", de)
+            print("Draft entry matches:", ds == start)
+            print("Draft added actions:", sorted(da.keys() - actions.keys()))
+            print("Draft removed actions:", sorted(actions.keys() - da.keys()))
+            print("Draft changed actions:", sorted(k for k in da.keys() & actions.keys()
+                                                  if da[k] != actions[k]))
+            raise ValueError("Unpublished runtime edits exist; review before promotion")
+        print("PASS: Saved draft is runtime-equivalent; preserving editor metadata")
+    else:
+        print("PASS: No saved draft found")
 
-    candidate = deepcopy(baseline)
+    candidate = deepcopy(draft if draft is not None else baseline)
     action = find_one(candidate["Actions"], "Identifier", AGENT)
     action["Parameters"]["SpeechRecognitionConfiguration"]["SpeechRecognitionEngine"] = desired
     metadata = candidate.setdefault("Metadata", {})
