@@ -20,7 +20,7 @@ python scripts/sdk/discover_flows.py
 
 Optional: use `--profile` to select an existing AWS profile. No credentials belong in source control. The default region, instance alias and flow name match the Neptune lab.
 
-The script lists instances and contact flows, describes the published flow, saves a private backup outside GitHub, and reports the Agentic CX speech engine. Required AWS read permissions: connect:ListInstances, connect:ListContactFlows and connect:DescribeContactFlow. The discovery script performs no create/update/publish operations. Live execution and Nova 2 Sonic model confirmation are separate checkpoints.
+The script lists instances and contact flows, describes the published flow, saves a private backup outside GitHub, and reports the Agentic CX speech engine. Required AWS read permissions: connect:ListInstances, connect:ListContactFlows and connect:DescribeContactFlow. The discovery script performs no create/update/publish operations. Live functional testing and exact model confirmation are separate checkpoints.
 
 Do not commit actual flow backups or private cloud identifiers. Keep the public sanitized export in connect/flows separate.
 
@@ -35,4 +35,4 @@ Do not commit actual flow backups or private cloud identifiers. Keep the public 
 | publish_sonic_test_flow.py | Preflight, private backups, guarded publication and read-back | Publish test flow only with --apply |
 | test_sonic_voice.py | Initiate one consented outbound API test call to the published test flow | One billable call after confirmation |
 
-Owner terminal evidence confirms discovery, draft creation, comparison and the saved AMAZON_SPEECH_TO_SPEECH value. Joanna and en-US were confirmed with an inline Boto3 inspection. Owner terminal evidence confirms the reusable preflight passed (28 reachable actions), and the isolated test flow was published and verified with the original flow unchanged. The outbound test script has not yet been executed. Model identity and live audio behavior are not verified. No raw exports, credentials or recordings are included.
+Owner terminal evidence confirms discovery, draft creation, comparison and the saved AMAZON_SPEECH_TO_SPEECH value. Joanna and en-US were confirmed with an inline Boto3 inspection. Owner terminal evidence confirms the reusable preflight passed (28 reachable actions), and the isolated test flow was published and verified with the original flow unchanged. The outbound test script was executed twice and denied with AccessDeniedException. The owner reported all four live tests passed using the existing voice number temporarily associated with the isolated test flow, and confirmed restoration of the original association. Five scripts passed; exact model identity remains unverified. See [B02 closeout](../../docs/B02.md). No raw exports, credentials or recordings are included.
