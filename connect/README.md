@@ -2,15 +2,15 @@
 
 **Demo number:** [1-800-810-5374](tel:+18008105374)  
 **Flow:** `Neptune-Inbound-Voice`  
-**Current source snapshot:** November 22, 2026, Day 8; sanitized from `Neptune-Inbound-Voice (27).json`.
+**Current source snapshot:** November 29, 2026, B01; sanitized from `Neptune-Inbound-Voice (34).json`.
 
-The supplied snapshot has PUBLISHED metadata and **26 reachable blocks**. Its graph has no empty or missing targets. It configures voice entry, Billing routing and the Agentic CX / Auto Claims handoff path. A static export is not proof of successful calls or agent receipt of context.
+The supplied snapshot has PUBLISHED metadata and **28 reachable actions**. Its graph has no empty or missing targets. It configures voice entry, Billing routing and the Agentic CX / Auto Claims handoff path. A static export is not proof of successful calls or agent receipt of context.
 
-**Provenance:** this is the latest provided export, captured before the final reported language-attribute correction and republish. It contains Joanna but no explicit language attribute. The owner subsequently reported enabling English (United States) and publishing; the final post-correction export has not been supplied. The public template intentionally preserves that distinction rather than inventing an export.
+**Provenance:** latest provided export (34) includes Joanna, explicit `en-US` and `S3 Recording Node`. Both automated and human-agent recording tests, Contact Search playback and S3 WAV retrieval were owner-confirmed. Object-level encryption metadata, unauthorized-access denial and retention verification are carried forward to B03. See [B01 evidence](../docs/B01.md).
 
 ## Configured journey
 
-Entry → flow logging → VOICE channel check → Neptune AI Voice → welcome → dedicated lab-hours check → three-choice menu. Invalid input or silence has one retry. Closed hours and technical failures have bounded exits.
+Entry → flow logging → VOICE channel check → Neptune AI Voice → Welcome Message (recording disclosure) → S3 Recording Node → dedicated lab-hours check → three-choice menu. Invalid input or silence has one retry. Closed hours and technical failures have bounded exits.
 
 | Selection | Context | Destination |
 | --- | --- | --- |
@@ -49,10 +49,10 @@ This is a sanitized source snapshot, **not directly runnable** against either AW
 1. Import only into the intended isolated lab flow.
 2. Rebind Check Neptune Hours, Set Auto Claims Queue and Set Billing Queue to the correct destination resources. The original dedicated schedule was reported as America/New_York, every day 12:00 AM–11:59 PM; verify rather than assuming it is included.
 3. In Neptune Agentic CX, reselect workspace, application and the actual deployed alias, then Confirm. Ensure the Designer resources in [DAY8.md](../docs/DAY8.md) exist and the intended build is deployed.
-4. In Neptune AI Voice, select the matching application language and explicitly enable Set language attribute. This is the final reported correction missing from the provided snapshot.
+4. In Neptune AI Voice, select the matching application language and explicitly enable Set language attribute. The supplied snapshot now includes the language attribute.
 5. Confirm instance-level logging and appropriate queues, eligible test agents and capacity. Review, save and publish the intended destination flow, then bind the authorized test number.
 
-## Verification still pending
+## Historical Day 8 verification checklist (see later milestones for updated results)
 
 | Test | Required observation | Status |
 | --- | --- | --- |

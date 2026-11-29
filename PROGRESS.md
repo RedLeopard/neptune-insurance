@@ -1,5 +1,17 @@
 # Neptune Insurance | Build journal
 
+## 2026-11-29 (America/Chicago) — B01 recording implementation and tests complete
+
+**Core bootcamp remains 14/14. Bonus B01 implementation and functional tests accepted; B02 next.**
+
+- Reused existing Call recordings storage and `aws/connect` KMS configuration. Added `S3 Recording Node` (UpdateContactRecordingAndAnalyticsBehavior) after the recording disclosure in `Welcome Message`. Agent, Customer and IVR recording enabled; conversational analytics disabled. Success leads to Check Neptune Hours; Error and ChannelMismatch lead to Technical fallback prompt.
+- Supplied export (34) reports PUBLISHED and contains 28 reachable actions with valid transition targets; the sanitized source replaces the older snapshot. Live deployment/test results are owner-reported, not independently observed through AWS.
+- Owner confirmed automated and human-agent recording tests, including audible Contact Search playback and retrieval of a WAV file from S3. No private recording, ContactId or unredacted cloud identifiers are committed.
+- Carry forward object-level encryption/metadata, denied unauthorized access and retention review to B03. B01 functional completion is not a full security sign-off. A revised shared AI greeting was discussed but its deployment was not verified in this closeout.
+- Updated existing portfolio case-study content only; homepage, styling, images, project order and 14-day progress retained. Live publication is separate.
+
+**Next:** B02 Nova 2 Sonic evaluation/integration. [B01 recording evidence](docs/B01.md).
+
 ## 2026-11-28 (America/Chicago) — Day 14 complete; core bootcamp COMPLETE (14/14)
 
 **Checkpoint: all 14 core days complete, explicitly accepted by Edward Thornton.** The final session combined the customer journey, operations handoff and principal architect defense. Bonus work is a separate extension.

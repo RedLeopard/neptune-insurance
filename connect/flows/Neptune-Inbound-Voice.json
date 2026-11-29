@@ -3,17 +3,10 @@
   "StartAction": "Enable Flow Logging",
   "Metadata": {
     "entryPointPosition": {
-      "x": -415.2,
-      "y": 215.2
+      "x": -748,
+      "y": 212.8
     },
     "ActionMetadata": {
-      "After-hours message": {
-        "position": {
-          "x": 696.8,
-          "y": 200
-        },
-        "isFriendlyName": true
-      },
       "Set Policy Context": {
         "position": {
           "x": 921.6,
@@ -80,27 +73,6 @@
         },
         "isFriendlyName": true
       },
-      "Main Menu": {
-        "position": {
-          "x": 467.2,
-          "y": 730.4
-        },
-        "isFriendlyName": true,
-        "conditionMetadata": [
-          {
-            "id": "242925d2-1f9e-4e17-ae42-5ecbf8d5365f",
-            "value": "1"
-          },
-          {
-            "id": "2988ebfe-acdc-466b-bc03-bed20f0d7a03",
-            "value": "2"
-          },
-          {
-            "id": "f9ab5d3c-27d4-4755-9cf3-19599a612361",
-            "value": "3"
-          }
-        ]
-      },
       "Retry menu": {
         "position": {
           "x": 458.4,
@@ -109,15 +81,15 @@
         "isFriendlyName": true,
         "conditionMetadata": [
           {
-            "id": "dd1c992c-470d-490c-93a6-be2e27233c82",
+            "id": "7bdfff77-a28d-4545-88b1-fde8eb8260c7",
             "value": "1"
           },
           {
-            "id": "a311f9aa-3a6d-4159-8bba-a25d3bd5fe6e",
+            "id": "ea319b9a-9bb1-4f01-8090-336c40e430b8",
             "value": "2"
           },
           {
-            "id": "aea4d4f1-7570-4354-8eb3-1ad3f1155236",
+            "id": "7e4c4be8-cb0e-428c-81c5-211c3982ddaf",
             "value": "3"
           }
         ]
@@ -128,9 +100,10 @@
           "y": 902.4
         },
         "isFriendlyName": true,
+        "conditions": [],
         "conditionMetadata": [
           {
-            "id": "bd377917-15bd-407a-b3c3-8dd7ab977eb3",
+            "id": "c9f48ee5-cd6b-4b64-8f06-ad1dd210d172",
             "operator": {
               "name": "Equals",
               "value": "Equals",
@@ -168,32 +141,6 @@
           "y": 761.6
         },
         "isFriendlyName": true
-      },
-      "Neptune Agentic CX": {
-        "position": {
-          "x": 1387.2,
-          "y": 892
-        },
-        "isFriendlyName": true,
-        "parameters": {
-          "AgentConfiguration": {
-            "WorkspaceId": {
-              "displayName": "Neptune Insurance Lab",
-              "useDropdown": "true"
-            },
-            "ApplicationId": {
-              "displayName": "NeptuneInsurance"
-            },
-            "Alias": {
-              "displayName": "Production"
-            }
-          },
-          "SpeechRecognitionConfiguration": {
-            "SpeechRecognitionEngine": {
-              "displayName": "Amazon Connect agentic voice (recommended)"
-            }
-          }
-        }
       },
       "Set Auto Claims Queue": {
         "position": {
@@ -243,6 +190,32 @@
           "customerIntent"
         ]
       },
+      "Neptune Agentic CX": {
+        "position": {
+          "x": 1387.2,
+          "y": 892
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "AgentConfiguration": {
+            "WorkspaceId": {
+              "displayName": "Neptune Insurance Lab",
+              "useDropdown": "true"
+            },
+            "ApplicationId": {
+              "displayName": "NeptuneInsurance"
+            },
+            "Alias": {
+              "displayName": "Production"
+            }
+          },
+          "SpeechRecognitionConfiguration": {
+            "SpeechRecognitionEngine": {
+              "displayName": "Amazon Connect agentic voice (recommended)"
+            }
+          }
+        }
+      },
       "735859a0-2b78-46f9-9303-b6ea91375389": {
         "position": {
           "x": 1634.4,
@@ -251,21 +224,21 @@
       },
       "Enable Flow Logging": {
         "position": {
-          "x": -334.4,
-          "y": 216
+          "x": -640.8,
+          "y": 210.4
         },
         "isFriendlyName": true
       },
       "Check Voice Channel": {
         "position": {
-          "x": -142.4,
-          "y": 222.4
+          "x": -410.4,
+          "y": 208.8
         },
         "isFriendlyName": true,
         "conditions": [],
         "conditionMetadata": [
           {
-            "id": "26cb1996-c9c0-4490-9485-d23662cad0a2",
+            "id": "34715513-165d-4cad-acf0-d1598c79a58c",
             "operator": {
               "name": "Equals",
               "value": "Equals",
@@ -275,10 +248,38 @@
           }
         ]
       },
+      "Main Menu": {
+        "position": {
+          "x": 467.2,
+          "y": 730.4
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [
+          {
+            "id": "b436c54a-b950-48b5-b5fc-3d651923cfbe",
+            "value": "1"
+          },
+          {
+            "id": "22859a90-a070-401a-bd2b-c4b5935f3a15",
+            "value": "2"
+          },
+          {
+            "id": "a4114c05-f454-41ea-91e1-64a0139f7002",
+            "value": "3"
+          }
+        ]
+      },
+      "After-hours message": {
+        "position": {
+          "x": 696.8,
+          "y": 200
+        },
+        "isFriendlyName": true
+      },
       "Check Neptune Hours": {
         "position": {
-          "x": 458.4,
-          "y": 179.2
+          "x": 468,
+          "y": 167.2
         },
         "isFriendlyName": true,
         "parameters": {
@@ -291,6 +292,34 @@
           "text": "Neptune-Lab-Hours"
         }
       },
+      "Neptune AI Voice": {
+        "position": {
+          "x": -185.6,
+          "y": 207.2
+        },
+        "isFriendlyName": true,
+        "children": [
+          "Neptune AI Voice-H8h6dJrw7e"
+        ],
+        "parameters": {
+          "TextToSpeechVoice": {
+            "languageCode": "en-US"
+          }
+        },
+        "overrideConsoleVoice": false,
+        "fragments": {
+          "SetContactData": "Neptune AI Voice-H8h6dJrw7e"
+        },
+        "overrideLanguageAttribute": true
+      },
+      "Neptune AI Voice-H8h6dJrw7e": {
+        "position": {
+          "x": -185.6,
+          "y": 207.2
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
       "Technical fallback prompt": {
         "position": {
           "x": 1161.6,
@@ -298,24 +327,19 @@
         },
         "isFriendlyName": true
       },
-      "Neptune AI Voice": {
+      "S3 Recording Node": {
         "position": {
-          "x": 55.2,
-          "y": 233.6
+          "x": 246.4,
+          "y": 171.2
         },
-        "isFriendlyName": true,
-        "parameters": {
-          "TextToSpeechVoice": {
-            "languageCode": "en-US"
-          }
-        },
-        "overrideConsoleVoice": false
+        "isFriendlyName": true
       },
-      "dafb2868-7c6d-4c92-9404-5fe4fe105b61": {
+      "Welcome Message": {
         "position": {
-          "x": 258.4,
-          "y": 184
-        }
+          "x": 34.4,
+          "y": 188.8
+        },
+        "isFriendlyName": true
       }
     },
     "Annotations": [],
@@ -326,23 +350,6 @@
     "hash": {}
   },
   "Actions": [
-    {
-      "Parameters": {
-        "SkipWhenDTMFBufferEnabled": "false",
-        "Text": "Neptune Insurance is currently closed. Please contact us during our published service hours. Goodbye"
-      },
-      "Identifier": "After-hours message",
-      "Type": "MessageParticipant",
-      "Transitions": {
-        "NextAction": "735859a0-2b78-46f9-9303-b6ea91375389",
-        "Errors": [
-          {
-            "NextAction": "735859a0-2b78-46f9-9303-b6ea91375389",
-            "ErrorType": "NoMatchingError"
-          }
-        ]
-      }
-    },
     {
       "Parameters": {
         "Attributes": {
@@ -480,61 +487,6 @@
         "Errors": [
           {
             "NextAction": "735859a0-2b78-46f9-9303-b6ea91375389",
-            "ErrorType": "NoMatchingError"
-          }
-        ]
-      }
-    },
-    {
-      "Parameters": {
-        "StoreInput": "False",
-        "InputTimeLimitSeconds": "5",
-        "Text": "For Policy Service, press 1. For Billing, press 2. For Auto Claims, press 3"
-      },
-      "Identifier": "Main Menu",
-      "Type": "GetParticipantInput",
-      "Transitions": {
-        "NextAction": "Retry message",
-        "Conditions": [
-          {
-            "NextAction": "Set Policy Context",
-            "Condition": {
-              "Operator": "Equals",
-              "Operands": [
-                "1"
-              ]
-            }
-          },
-          {
-            "NextAction": "Set Billing Context",
-            "Condition": {
-              "Operator": "Equals",
-              "Operands": [
-                "2"
-              ]
-            }
-          },
-          {
-            "NextAction": "Set Claims Context",
-            "Condition": {
-              "Operator": "Equals",
-              "Operands": [
-                "3"
-              ]
-            }
-          }
-        ],
-        "Errors": [
-          {
-            "NextAction": "Retry message",
-            "ErrorType": "InputTimeLimitExceeded"
-          },
-          {
-            "NextAction": "Retry message",
-            "ErrorType": "NoMatchingCondition"
-          },
-          {
-            "NextAction": "Technical fallback prompt",
             "ErrorType": "NoMatchingError"
           }
         ]
@@ -695,6 +647,45 @@
       }
     },
     {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:us-west-2:000000000000:instance/00000000-0000-0000-0000-000000000000/queue/22222222-2222-2222-2222-222222222222"
+      },
+      "Identifier": "Set Auto Claims Queue",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "Transfer to Auto Claims",
+        "Errors": [
+          {
+            "NextAction": "Technical fallback prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "handoffReason": "$.AgenticCX.ContextVariables.handoffReason",
+          "handoffSummary": "$.AgenticCX.ContextVariables.handoffSummary",
+          "handoffClaimReference": "$.AgenticCX.ContextVariables.handoffClaimReference",
+          "supervisorRequested": "$.AgenticCX.ContextVariables.supervisorRequested",
+          "customerIntent": "$.AgenticCX.ContextVariables.customerIntent"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Neptune Save AI Handoff",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Set Auto Claims Queue",
+        "Errors": [
+          {
+            "NextAction": "Technical fallback prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
       "Identifier": "Neptune Agentic CX",
       "Type": "ConnectParticipantWithAgenticCX",
       "Parameters": {
@@ -735,45 +726,6 @@
                 "Escalation"
               ]
             }
-          }
-        ]
-      }
-    },
-    {
-      "Parameters": {
-        "QueueId": "arn:aws:connect:us-west-2:000000000000:instance/00000000-0000-0000-0000-000000000000/queue/22222222-2222-2222-2222-222222222222"
-      },
-      "Identifier": "Set Auto Claims Queue",
-      "Type": "UpdateContactTargetQueue",
-      "Transitions": {
-        "NextAction": "Transfer to Auto Claims",
-        "Errors": [
-          {
-            "NextAction": "Technical fallback prompt",
-            "ErrorType": "NoMatchingError"
-          }
-        ]
-      }
-    },
-    {
-      "Parameters": {
-        "Attributes": {
-          "handoffReason": "$.AgenticCX.ContextVariables.handoffReason",
-          "handoffSummary": "$.AgenticCX.ContextVariables.handoffSummary",
-          "handoffClaimReference": "$.AgenticCX.ContextVariables.handoffClaimReference",
-          "supervisorRequested": "$.AgenticCX.ContextVariables.supervisorRequested",
-          "customerIntent": "$.AgenticCX.ContextVariables.customerIntent"
-        },
-        "TargetContact": "Current"
-      },
-      "Identifier": "Neptune Save AI Handoff",
-      "Type": "UpdateContactAttributes",
-      "Transitions": {
-        "NextAction": "Set Auto Claims Queue",
-        "Errors": [
-          {
-            "NextAction": "Technical fallback prompt",
-            "ErrorType": "NoMatchingError"
           }
         ]
       }
@@ -823,6 +775,78 @@
     },
     {
       "Parameters": {
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "5",
+        "Text": "For Policy Service, press 1. For Billing, press 2. For Auto Claims, press 3"
+      },
+      "Identifier": "Main Menu",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "Retry message",
+        "Conditions": [
+          {
+            "NextAction": "Set Policy Context",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          },
+          {
+            "NextAction": "Set Billing Context",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "2"
+              ]
+            }
+          },
+          {
+            "NextAction": "Set Claims Context",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "3"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Retry message",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "Retry message",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Technical fallback prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Neptune Insurance is currently closed. Please contact us during our published service hours. Goodbye"
+      },
+      "Identifier": "After-hours message",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "735859a0-2b78-46f9-9303-b6ea91375389",
+        "Errors": [
+          {
+            "NextAction": "735859a0-2b78-46f9-9303-b6ea91375389",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
         "HoursOfOperationId": "arn:aws:connect:us-west-2:000000000000:instance/00000000-0000-0000-0000-000000000000/operating-hours/11111111-1111-1111-1111-111111111111"
       },
       "Identifier": "Check Neptune Hours",
@@ -859,6 +883,38 @@
     },
     {
       "Parameters": {
+        "TextToSpeechVoice": "Joanna"
+      },
+      "Identifier": "Neptune AI Voice",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Transitions": {
+        "NextAction": "Neptune AI Voice-H8h6dJrw7e",
+        "Errors": [
+          {
+            "NextAction": "Technical fallback prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LanguageCode": "en-US"
+      },
+      "Identifier": "Neptune AI Voice-H8h6dJrw7e",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Welcome Message",
+        "Errors": [
+          {
+            "NextAction": "Technical fallback prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
         "SkipWhenDTMFBufferEnabled": "false",
         "Text": "We are unable to complete this request right now. Please try again later. Goodbye."
       },
@@ -876,16 +932,31 @@
     },
     {
       "Parameters": {
-        "TextToSpeechVoice": "Joanna"
+        "VoiceBehavior": {
+          "VoiceRecordingBehavior": {
+            "RecordedParticipants": [
+              "Agent",
+              "Customer"
+            ],
+            "IVRRecordingBehavior": "Enabled"
+          },
+          "VoiceAnalyticsBehavior": {
+            "Enabled": "False"
+          }
+        }
       },
-      "Identifier": "Neptune AI Voice",
-      "Type": "UpdateContactTextToSpeechVoice",
+      "Identifier": "S3 Recording Node",
+      "Type": "UpdateContactRecordingAndAnalyticsBehavior",
       "Transitions": {
-        "NextAction": "dafb2868-7c6d-4c92-9404-5fe4fe105b61",
+        "NextAction": "Check Neptune Hours",
         "Errors": [
           {
             "NextAction": "Technical fallback prompt",
             "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "Technical fallback prompt",
+            "ErrorType": "ChannelMismatch"
           }
         ]
       }
@@ -893,12 +964,12 @@
     {
       "Parameters": {
         "SkipWhenDTMFBufferEnabled": "false",
-        "Text": "Welcome to Neptune Insurance"
+        "Text": "Thank you for calling Neptune Insurance. This call may be recorded for quality assurance and training purposes. Please note that this is a demonstration environment."
       },
-      "Identifier": "dafb2868-7c6d-4c92-9404-5fe4fe105b61",
+      "Identifier": "Welcome Message",
       "Type": "MessageParticipant",
       "Transitions": {
-        "NextAction": "Check Neptune Hours",
+        "NextAction": "S3 Recording Node",
         "Errors": [
           {
             "NextAction": "Technical fallback prompt",
