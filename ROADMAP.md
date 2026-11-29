@@ -47,8 +47,10 @@ The capstone brings together the existing voice, chat, SMS, email, manual Task, 
 
 | Bonus mission | Next outcome | Core completion |
 | --- | --- | --- |
-| B01 — Recording and storage | Prove actual S3 audio, playback, access and retention decisions | Separate from completed 14-day core |
+| B01 — Recording and storage | IMPLEMENTED / TESTED — automated and human recording, Contact Search playback and S3 WAV retrieval owner-confirmed; [evidence](docs/B01.md) | Separate from completed 14-day core |
 | B02 — Nova 2 Sonic | Verify model/version and supported integration; test and document the result | Separate extension |
-| B03 — Cleanup and regression | Preserve the working demo; reconcile source, inventory, tests and portfolio | Separate extension |
+| B03 — Final cleanup and closeout | Focus on remaining configuration hygiene, targeted regression after B02 changes, recording access/object metadata/retention review and final evidence/portfolio reconciliation. Reuse accepted prior tests and B01 documentation; no blanket retest or standalone SDK practice. | Separate extension |
+
+Previously accepted channel, routing, lookup, recovery and reporting exercises, the B01 recording disclosure/configuration and both recording tests, and the B01 GitHub/portfolio source update count toward closeout; do not repeat them without a specific regression reason. Live portfolio publication is performed separately. Existing Day 9 AWS SDK (Boto3) implementation remains documented as completed work; no additional SDK training is required. Remove only explicitly approved unused resources.
 
 Working SMS, email and manual Task delivery remain implemented/tested capabilities. Automatic cross-contact identity/context and 500-agent capacity are design/validation boundaries; no new production deployment is implied by this closeout.
