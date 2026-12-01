@@ -37,13 +37,13 @@ The owner's existing `~/deploy-hireedward.sh` publishes the Hire Edward portfoli
 
 The existing `neptune-insurance.html` now includes the verified SMS/email website-link journey, typed email collection, consent/correction controls and production app/flow publication. This release changes the Neptune case study and customer-site FAQ; the portfolio homepage is unchanged.
 
-Publish only the updated case study into the existing portfolio, then use the established Hire Edward bash:
+Publish the two changed HTML files with the targeted publisher, which resolves source paths independently of the calling directory:
 
 ```bash
-cd ~/NeptuneInsurance
-git pull --ff-only origin main
-cp neptune-insurance.html ~/hireedward/neptune-insurance.html
-bash ~/deploy-hireedward.sh
+git -C ~/NeptuneInsurance pull --ff-only origin main
+bash ~/NeptuneInsurance/scripts/publish_notification_pages.sh --apply
 ```
 
-To publish the separately updated Neptune customer-site FAQ, run `bash scripts/publish_site.sh` from `~/NeptuneInsurance` and enter its existing `PUBLISH` confirmation. Website publishing does not change any phone-number association or deploy AWS runtime resources.
+It copies the Neptune case study into the existing local portfolio, uploads only that page and the Neptune customer-site index, waits for their CloudFront invalidations and compares both public HTML responses with the source. It stops on any failure. No personal portfolio homepage, asset or AWS runtime resource is changed. Required publishing permissions and the separate full-site workflows are documented in [deployment](../docs/DEPLOYMENT.md).
+
+The existing `~/deploy-hireedward.sh` resolves `./hireedward` relative to its working directory and must be invoked from the home directory. Its printed completion message alone is not deployment evidence; the observed run continued after AWS errors. Use the targeted publisher for this two-page release instead of syncing the entire portfolio.

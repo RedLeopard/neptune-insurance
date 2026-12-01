@@ -81,4 +81,8 @@ For a send failure, inspect the matching Connect block and `/aws/lambda/NeptuneN
 
 [Implementation and offline checks](../notifications/README.md) contain sanitized source. The portable sender wrapper has environment-based configuration and a minimal example template; it does not reproduce tenant-specific sender settings. Account-bound provisioning/promotion scripts remain in the operator's private project. Historical failure output is evidence of repair work, not a successful runtime test.
 
-Updating this repository changes source and documentation. `scripts/publish_site.sh` publishes the Neptune customer website. The existing `~/deploy-hireedward.sh` publishes the personal portfolio after copying the updated case-study file. Neither website publishing command deploys Connect, Lex or Lambda.
+Updating this repository changes source and documentation. `scripts/publish_site.sh` publishes the Neptune customer website. For this release, `scripts/publish_notification_pages.sh` publishes only the changed case-study page and Neptune homepage, with fail-fast AWS calls and public-content verification. The legacy `~/deploy-hireedward.sh` expects the home directory as its working directory. Neither website publishing command deploys Connect, Lex or Lambda.
+
+### Website publication correction
+
+The first laptop publication attempt pulled the GitHub commit successfully but failed both website paths: the legacy portfolio publisher was run from the wrong directory and lacked cache-invalidation permission; the Neptune full-site upload lacked `s3:PutObject`. No successful website publication is inferred from its unconditional completion message. The replacement targeted publisher and separate publishing-policy example are documented in [deployment](DEPLOYMENT.md). Nine fake-CLI tests verify success/failure reporting; actual publication remains established by the operator's successful upload/invalidation/HTTP verification output.

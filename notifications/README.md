@@ -15,7 +15,7 @@ The owner confirmed the complete live test worked. Supplied terminal output subs
 | `connect/association.py` | Preserve the existing SMS association using the imported Connect phone ARN and normalized flow IDs |
 | `tests/` | Synthetic runtime, sender, routing, association and ACXD regression checks |
 
-These are sanitized implementation references extracted from the authored runtime, delivery repair and flow builders. Account/resource IDs in fixtures and all test destinations are synthetic. The sender's portable configuration wrapper uses environment variables and a minimal HTML template; the deployed service retains the lab's approved originator, verified sender and branded template. Private provisioning state, IAM bootstrap installers, account-bound deployment scripts and raw AWS exports stay outside this public package. This directory does not deploy a production system by itself.
+These are sanitized implementation references extracted from the authored runtime, delivery repair and flow builders. Runtime fixtures use synthetic account/resource IDs and email/phone destinations. The page-publisher tests use the known website bindings through fake CLI executables and make no network or AWS requests. The sender's portable configuration wrapper uses environment variables and a minimal HTML template; the deployed service retains the lab's approved originator, verified sender and branded template. Private provisioning state, IAM bootstrap installers, account-bound deployment scripts and raw AWS exports stay outside this public package. This directory does not deploy a production system by itself.
 
 ## Offline checks
 
@@ -28,7 +28,7 @@ python3 -m venv .venv-notifications
 node notifications/tests/test_acxd_flow.mjs
 ```
 
-The suite has 24 Python tests plus the Node flow checks. Provider calls are replaced with fakes and destinations use example data. Test credentials are confined to the test process. These checks send no SMS, email or call and do not replace live delivery verification.
+The suite has 33 Python tests (24 runtime/flow checks and nine fake-CLI publisher checks) plus the Node flow checks. Provider calls are replaced with fakes and destinations use example data. Test credentials are confined to the test process. These checks send no SMS, email or call and do not replace live delivery verification.
 
 ## Runtime configuration
 
@@ -39,3 +39,7 @@ The suite has 24 Python tests plus the Node flow checks. Provider calls are repl
 Configure the Lex `Email` slot as **Optional**, retain a slot priority of `1`, and enable fulfillment hooks for both `CollectEmail` and `FallbackIntent`. The hook validates `inputTranscript`; an NLU-normalized slot is not the destination of record. Invalid replies return `ElicitIntent` with request/attempt attributes preserved.
 
 The existing `AMAZON_SPEECH_TO_SPEECH` setting for the insurance conversation was preserved. Extending a consistent Nova 2 Sonic voice across the remaining call is a separate next enhancement.
+
+## Publishing the two website pages
+
+`../scripts/publish_notification_pages.sh` is a separate operator utility for the two changed HTML pages. It does not deploy the notification runtime. Its scoped IAM policy is in `iam/website-page-publisher.json`; see [deployment](../docs/DEPLOYMENT.md) for the full procedure. Upload/invalidation/public-content checks must all pass before the script prints completion.

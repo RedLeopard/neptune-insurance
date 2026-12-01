@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LocateNeptuneWebsiteBuckets",
+      "Effect": "Allow",
+      "Action": "s3:GetBucketLocation",
+      "Resource": [
+        "arn:aws:s3:::hireedwardthornton.click",
+        "arn:aws:s3:::neptune-insurance-690405831841-us-east-1"
+      ]
+    },
+    {
+      "Sid": "PublishTwoNeptunePages",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::hireedwardthornton.click/neptune-insurance.html",
+        "arn:aws:s3:::neptune-insurance-690405831841-us-east-1/index.html"
+      ]
+    },
+    {
+      "Sid": "RefreshNeptuneWebsiteCaches",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:CreateInvalidation",
+        "cloudfront:GetInvalidation"
+      ],
+      "Resource": [
+        "arn:aws:cloudfront::690405831841:distribution/E302FX62UIOL47",
+        "arn:aws:cloudfront::690405831841:distribution/E3GSYLGJJFG7RR"
+      ]
+    }
+  ]
+}
