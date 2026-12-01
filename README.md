@@ -1,6 +1,6 @@
 # Neptune Insurance | Enterprise Omnichannel CX Project
 
-A fictional, portfolio-grade insurance website deployed to AWS with a staged Amazon Connect integration plan. **This is a demonstration, not a licensed insurer.** Do not enter real customer or sensitive insurance information.
+A fictional, portfolio-grade insurance website deployed to AWS with a working Amazon Connect customer-experience lab. **This is a demonstration, not a licensed insurer.** Do not enter real customer or sensitive insurance information.
 
 **Live demo:** https://neptune.hireedwardthornton.click/  
 **Voice demo:** [1-800-810-5374](tel:+18008105374) (synthetic demonstration; live claim lookup tested successfully)  
@@ -8,7 +8,15 @@ A fictional, portfolio-grade insurance website deployed to AWS with a staged Ama
 
 **Current milestone:** **14-day core bootcamp complete (14/14)**, closed November 28, 2026, following the owner's guided capstone and architecture defense. Working voice, web chat, two-way SMS, email replies and manual task delivery remain part of the lab baseline. Day 14 brought together reported live customer-journey exercises, operational evidence, five design decisions, five risks, staged expansion/rollback planning, a failure tabletop and the final architecture briefing. The 500-agent target is a reference design. Bonus B01 recording implementation and both recording tests completed November 29, 2026 (owner-reported playback and S3 WAV retrieval). Bonus B02 native speech-to-speech and SDK functional lab completed November 29, 2026; isolated deployment and owner-reported live tests passed, and the public number was restored. Exact Nova 2 Sonic model identity remains unverified. Next: B03 cleanup/regression, temporary IAM permission review and recording access/retention audit. See [Day 14 closeout](docs/DAY14.md), [operational runbook](docs/day13/RUNBOOK.md), and [build journal](PROGRESS.md).
 
+## December 1 notification extension
+
+The owner confirmed the complete live website-link journey worked: consented SMS delivery or email collected through a typed SMS reply, with phone/keypad capture, digit readback, correction and continuation into the existing Billing/Claims routing. The application was promoted to `production` using the tested build and preserved alias, and `Neptune-Inbound-Voice-Production` was published and verified with the original main flow retained for rollback. Public-number assignment is a separate operator step documented in the runbook.
+
+[Notification architecture, evidence and runbook](docs/NOTIFICATIONS.md) · [Sanitized runtime, flow builders and tests](notifications/README.md)
+
 ## What's actually built
+
+- Website-link notifications / December 1: AWS End User Messaging SMS and SES sender, literal typed-email collection through a separate Connect SMS contact and Lex fulfillment hook, DynamoDB request binding/expiry and duplicate suppression, original routing/Sonic preservation, and verified production app/flow preparation. See [source and offline checks](notifications/README.md).
 
 - Capstone / Day 14: core complete (14/14), with guided voice/chat, lookup/guardrail, new-conversation context and operational evidence exercises reported complete. Authored the operational handoff, decision/risk register, failure response, 10-minute briefing outline and CIO explanation. New follow-up contract and failure response are tabletop/design outputs; they do not deploy new automation. See [Day 14](docs/DAY14.md).
 

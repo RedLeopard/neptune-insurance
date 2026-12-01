@@ -6,13 +6,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#080b09">
     <meta name="description"
-        content="Neptune Insurance: a live AWS customer website and published Amazon Connect voice journey. Explore the build, call the demo, and inspect the architecture by Edward Thornton.">
+        content="Neptune Insurance: an AWS customer-experience lab with voice, chat, consented text links and email collected by SMS reply. Architecture by Edward Thornton.">
     <title>Neptune Insurance | Edward “E.T.” Thornton</title>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Edward E.T. Thornton · Architecture Portfolio">
     <meta property="og:title" content="Neptune Insurance | Live AWS CX Experience">
     <meta property="og:description"
-        content="Neptune Insurance: all 14 core bootcamp days complete, including the live customer-journey capstone, operational handoff and principal architect defense. Core and self-paced bonus stages complete, featuring S3 recording, native speech-to-speech and Python SDK automation.">
+        content="Neptune Insurance: 14 core days complete, extended with S3 recording, native speech-to-speech and consented website links by text or email. Typed SMS email collection and a verified production flow preserve the original customer journey.">
     <meta property="og:url" content="https://hireedwardthornton.click/neptune-insurance.html">
     <meta property="og:image" content="https://hireedwardthornton.click/assets/neptune-share.png">
     <meta property="og:image:secure_url" content="https://hireedwardthornton.click/assets/neptune-share.png">
@@ -2258,8 +2258,7 @@
                     <p class="eyebrow">AMAZON CONNECT · AWS CLOUD ARCHITECTURE</p>
                     <h1 id="case-title">Neptune<br><span>Insurance.</span></h1>
                     <p class="hero-deck">A customer experience.<br>A connected architecture.</p>
-                    <p class="hero-summary">From the first click to the first conversation. An insurance demo that
-                        brings a live customer website and a published voice journey into one evolving AWS project.</p>
+                    <p class="hero-summary">From the first call to the next channel. An insurance demo connecting voice, chat and messaging, with consented website links by text and email collected through a typed SMS reply.</p>
                     <a class="quiet-link" href="#experience">Explore the experience</a>
                     <div class="hero-progress"><span class="status-label"><i aria-hidden="true"></i>14-DAY CORE
                             COMPLETE</span><span>All 14 core days complete. Capstone, architecture defense and operational handoff complete. Self-paced bonus stage complete.</span></div>
@@ -2568,7 +2567,7 @@
                         operation, while the lab uses a small group of training agents.</p>
                     <div class="technology-list" aria-label="Technologies used"><span>Amazon
                             Connect</span><span>CloudFront</span><span>Private S3</span><span>Route
-                            53</span><span>ACM</span><span>CloudWatch</span><span>Agentic CX</span><span>AWS Lambda</span><span>DynamoDB</span><span>AWS SDK · Boto3</span></div>
+                            53</span><span>ACM</span><span>CloudWatch</span><span>Agentic CX</span><span>AWS Lambda</span><span>DynamoDB</span><span>AWS SDK · Boto3</span><span>Amazon SES</span><span>AWS End User Messaging SMS</span><span>Amazon Lex V2</span></div>
                     <p>The read-only lookup uses AWS SDK for Python (Boto3) inside Lambda: DynamoDB GetItem, table-scoped IAM and bounded timeout/retry settings. Python/AWS CLI operator automation is documented separately.</p>
                     <a class="quiet-link" href="https://github.com/RedLeopard/neptune-insurance/blob/main/terraform/lambda/neptune_insurance_lookup.py" target="_blank" rel="noopener noreferrer">Inspect the Boto3 lookup source</a>
                 </div>
@@ -2592,6 +2591,23 @@
         </section>
 
 
+
+        <section class="section project-overview" id="website-link" aria-labelledby="website-link-title">
+            <div class="container overview-layout">
+                <div>
+                    <p class="eyebrow">LATEST EXTENSION · SMS + EMAIL</p>
+                    <h2 id="website-link-title">Send the link.<br><span>Keep the call moving.</span></h2>
+                    <p class="section-intro">A caller can request a text link, choose email or skip. The original welcome and department routing stay connected throughout the journey.</p>
+                    <p>For email, the caller confirms a mobile number and agrees to a text asking for the address. They type the complete email into that conversation while the voice call continues. A live end-to-end test confirmed the experience worked; the production application and flow were then published and verified.</p>
+                    <a class="quiet-link" href="https://github.com/RedLeopard/neptune-insurance/tree/main/notifications" target="_blank" rel="noopener noreferrer">Inspect the implementation and regression checks</a>
+                </div>
+                <div class="principles">
+                    <article><span class="principle-label">EXPLICIT CHOICE</span><h3>Text, email or skip.</h3><p>Voice and keypad entry, digit-by-digit number readback, explicit consent and a correction path make the offer easier to complete.</p></article>
+                    <article><span class="principle-label">EXACT DATA ENTRY</span><h3>Type the email once.</h3><p>The service validates the original typed reply, binds it to the request and phone, enforces expiry and suppresses duplicate fulfillment.</p></article>
+                    <article><span class="principle-label">CONTROLLED RELEASE</span><h3>Preserve the working journey.</h3><p>The tested build and application alias were preserved during production promotion. Greeting, routing and the existing speech-to-speech setting passed comparison checks; the original main flow remains available for rollback.</p></article>
+                </div>
+            </div>
+        </section>
 
         <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
             <div class="container">
@@ -2701,7 +2717,8 @@
                     </article>
                 </div>
                 <div class="future-scope"><span class="eyebrow">BONUS STAGE · COMPLETE</span>
-                    <p>Extended the 14-day architecture lab with Amazon S3 call recording, KMS-backed storage configuration, native speech-to-speech voice AI, and reusable AWS SDK for Python (Boto3) automation for provisioning, validation, deployment and rollback.</p>
+                    <p>Extended the 14-day architecture lab with S3 call recording, native speech-to-speech voice AI and AWS SDK automation. The latest addition connects a voice request to a consented website link by text or email, with typed SMS email collection, number correction and continuation into Billing/Claims.</p>
+                    <a class="quiet-link" href="https://github.com/RedLeopard/neptune-insurance/blob/main/docs/NOTIFICATIONS.md" target="_blank" rel="noopener noreferrer">Explore the notification architecture and release</a>
                     <a class="quiet-link" href="https://github.com/RedLeopard/neptune-insurance/tree/main/scripts/sdk" target="_blank" rel="noopener noreferrer">Explore the AWS SDK implementation</a>
                 </div>
             </div>
@@ -2722,6 +2739,11 @@
                                 neptune-insurance</small></span></a>
                 </div>
                 <div class="build-entries">
+                    <article><time datetime="2026-12-01">01 DEC 2026</time>
+                        <h3>From voice to a website link by text or email.</h3>
+                        <p>Completed a consented notification journey with phone correction, keypad entry and email collected through a typed SMS reply. The live combined test passed; the tested build and alias were promoted into a verified production flow with the original main flow retained for rollback.</p>
+                        <a class="quiet-link" href="https://github.com/RedLeopard/neptune-insurance/blob/main/docs/NOTIFICATIONS.md" target="_blank" rel="noopener noreferrer">Read the notification release notes</a>
+                    </article>
                     <article><time datetime="2026-11-21">21 NOV 2026</time>
                         <h3>A deployed conversational application.</h3>
                         <p>NeptuneInsurance v0.1.0 recognizes insurance requests, collects typed answers, repeats details for confirmation, and handles unsupported requests. No claim is filed or live status retrieved.</p>

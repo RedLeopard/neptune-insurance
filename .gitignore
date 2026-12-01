@@ -24,3 +24,11 @@ node_modules/
 .terraform/
 .coverage
 .cache/
+
+# Private notification/operator material
+backups/
+*-state.json
+*discovery.json
+*snapshot.json
+*.backup-*
+.venv-notifications/

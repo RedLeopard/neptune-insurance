@@ -32,3 +32,18 @@ bash ./deploy-hireedward.sh
 ```
 
 The owner's existing `~/deploy-hireedward.sh` publishes the Hire Edward portfolio. It is separate from `scripts/publish_site.sh`, which publishes the Neptune customer demo. The GitHub/source closeout does not itself execute that laptop script or claim a new public deployment.
+
+## December 1: notification extension
+
+The existing `neptune-insurance.html` now includes the verified SMS/email website-link journey, typed email collection, consent/correction controls and production app/flow publication. This release changes the Neptune case study and customer-site FAQ; the portfolio homepage is unchanged.
+
+Publish only the updated case study into the existing portfolio, then use the established Hire Edward bash:
+
+```bash
+cd ~/NeptuneInsurance
+git pull --ff-only origin main
+cp neptune-insurance.html ~/hireedward/neptune-insurance.html
+bash ~/deploy-hireedward.sh
+```
+
+To publish the separately updated Neptune customer-site FAQ, run `bash scripts/publish_site.sh` from `~/NeptuneInsurance` and enter its existing `PUBLISH` confirmation. Website publishing does not change any phone-number association or deploy AWS runtime resources.

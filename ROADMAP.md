@@ -31,6 +31,17 @@ Status records distinguish implemented/tested work, owner-reported exercises and
 
 | Capstone / Day 14 | Customer journey, operations handoff and principal architect defense | COMPLETE — OWNER-ACCEPTED SESSION | Guided live exercises; design decisions, risks, failure tabletop, briefing and case summary; [closeout](docs/DAY14.md) |
 
+## December 1 extension — website-link notifications
+
+| Outcome | Status | Evidence |
+| --- | --- | --- |
+| Consented SMS link and email collected by typed SMS reply | IMPLEMENTED / LIVE TEST ACCEPTED | Owner confirmed the combined journey worked; sender/provider and collector checks retained |
+| Existing greeting, phone correction/keypad entry and Billing/Claims continuation | RETAINED / VALIDATED | Local graph checks, supplied runtime reports and production preflight comparisons |
+| Production application and combined voice-flow publication | PUBLISHED / READ-BACK VERIFIED | Existing tested build/alias preserved; original main retained for rollback |
+| Public-number assignment | OPERATOR CUTOVER STEP | Follow the release runbook and verify a call after assignment |
+
+[Release architecture and runbook](docs/NOTIFICATIONS.md) · [Source and tests](notifications/README.md). Next agreed voice refinement: consistent Nova 2 Sonic across the remaining voice interactions, tested separately.
+
 ## Definition of done for each lab task
 
 1. Screenshot or command evidence recorded in `PROGRESS.md`.

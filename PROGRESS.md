@@ -1,5 +1,18 @@
 # Neptune Insurance | Build journal
 
+## 2026-12-01 (America/Chicago) — Website-link SMS/email extension complete; production flow published
+
+- Repaired text/email/skip listening and keypad choices, stale-slot clearing, phone correction, US normalization and digit-by-digit readback. Kept the original welcome and Billing/Claims continuation.
+- Replaced unreliable spoken-email capture with consented typed SMS collection. Connect starts the SMS contact, Lex invokes the raw-text validator, DynamoDB binds/expires the request and prevents duplicate fulfillment, and the existing notification Lambda sends through SES.
+- Owner confirmed the complete combined live test worked. Safe no-request live probes reached the rejection hook without sending; sender logs showed SMS provider acceptance.
+- Corrected the association lookup to use the imported Connect phone ARN; retained the existing SMS chat route and normalized full flow ARNs on read-back.
+- Promoted the existing app deployment to production after an additional deployment hit the service limit. Tested build and alias preserved. Terminal output confirmed production flow publication/read-back and retention of the original main flow for rollback.
+- Added sanitized implementation modules, 24 Python tests and Node routing checks; updated the existing Neptune case study and customer-site FAQ. Personal portfolio homepage retained.
+- Public-number cutover is documented as the final operator step; no post-cutover result is inferred from flow publication. Full-call Nova 2 Sonic consistency is the next agreed enhancement.
+
+[Notification release record](docs/NOTIFICATIONS.md) · [Implementation](notifications/README.md)
+
+
 ## 2026-11-29 (America/Chicago) — B02 native speech-to-speech functional lab complete
 
 **Core 14/14; bonus functional milestones B01 and B02 complete. B03 next.**
